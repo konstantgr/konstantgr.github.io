@@ -41,4 +41,13 @@ const router = createRouter({
   },
 })
 
+router.afterEach((to) => {
+  window.dataLayer?.push({
+    event: 'page_view',
+    page_path: to.fullPath,
+    page_location: window.location.href,
+    page_title: document.title,
+  })
+})
+
 export default router
